@@ -185,6 +185,7 @@ class InputTests(ProofCase):
         self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-q", "--no-gpg-sign", "-m", "unlink")
         self.sha = self.git("rev-parse", "HEAD").strip()
         self.git("update-index", "--chmod=+x", "TheoremLibrary/Sample.lean")
+        (self.root / "TheoremLibrary" / "Sample.lean").chmod(0o755)  # keep the working tree clean where file modes are tracked
         self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-q", "--no-gpg-sign", "-m", "mode")
         self.sha = self.git("rev-parse", "HEAD").strip()
         self.assertIn("source/TheoremLibrary/Sample.lean", self.receipt(self.stage())["files_sha256"])
