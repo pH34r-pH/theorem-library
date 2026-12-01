@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "requirement-evidence",
+  "revision": "0d8b81f81d5fd75fecdd8bd125288e55b8b992c8",
+  "features": [
+    "proof-candidate"
+  ],
+  "cases": {
+    "PC-001": {
+      "requirements": [
+        "proof-candidate#PC-FR-001",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-002": {
+      "requirements": [
+        "proof-candidate#PC-FR-002",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-003": {
+      "requirements": [
+        "proof-candidate#PC-FR-003",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-004": {
+      "requirements": [
+        "proof-candidate#PC-FR-004",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-005": {
+      "requirements": [
+        "proof-candidate#PC-FR-005",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-006": {
+      "requirements": [
+        "proof-candidate#PC-FR-006",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-007": {
+      "requirements": [
+        "proof-candidate#PC-FR-007",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-008": {
+      "requirements": [
+        "proof-candidate#PC-FR-008",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-009": {
+      "requirements": [
+        "proof-candidate#PC-FR-009",
+        "proof-candidate#PC-SC-001"
+      ]
+    },
+    "PC-010": {
+      "requirements": [
+        "proof-candidate#PC-FR-010",
+        "proof-candidate#PC-SC-001"
+      ]
+    }
+  },
+  "tasks": {},
+  "results": null
+}

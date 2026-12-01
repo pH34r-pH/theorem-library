@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "documents": {
+    "theorem-library/overview": {
+      "path": "index.md",
+      "role": "overview",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
+    },
+    "theorem-library/proof-candidate": {
+      "path": "features/proof-candidate/index.md",
+      "role": "feature",
+      "normative_dependencies": [],
+      "assets": [],
+      "visibility": "public"
+    }
+  },
+  "features": {
+    "proof-candidate": {
+      "root": "theorem-library/proof-candidate"
+    }
+  },
+  "assets": {}
+}

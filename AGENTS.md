@@ -12,6 +12,7 @@ Read [`README.md`](README.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`INDEX.md`
 | `INDEX.md` | Human-readable theorem statements, stable identifiers, source files, and Research Notes links. | [`INDEX.md`](INDEX.md) |
 | `PUBLIC_CORE.md` / `NAMESPACE.md` | Export inventory and formal/empirical contribution boundary. | [`PUBLIC_CORE.md`](PUBLIC_CORE.md), [`NAMESPACE.md`](NAMESPACE.md) |
 | `scripts/` | Pinned bootstrap, development build, formal audits, and changed-document/artifact validation. | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
+| `spec/` / `build/<feature>/` / `onboarding.json` | Living specification of the proof candidate staging (`scripts/stage_proof_candidate.py`), its plan and test contract, and the onboarding record; the Lean core and every other script are not yet mapped. | [`spec/features/proof-candidate/index.md`](spec/features/proof-candidate/index.md) |
 | `docs/wiki/` | Canonical GitHub Wiki source for formalization scope, theorem map, verification, and provenance. | [`docs/wiki/AGENTS.md`](docs/wiki/AGENTS.md) |
 | `lakefile.lean`, `lake-manifest.json`, `lean-toolchain` | Pinned Lean/Mathlib build environment. | [`docs/wiki/Verification.md`](docs/wiki/Verification.md) |
 | `.github/workflows/` | Existing Lean qualification and wiki-sync entrypoints. | [`.github/workflows/lean.yml`](.github/workflows/lean.yml) |

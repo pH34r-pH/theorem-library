@@ -1,1 +1,6 @@
 scripts/*.sh text eol=lf
+# Specified Development records are byte-hashed by the specification tools.
+/spec/** text eol=lf
+/build/proof-candidate/** text eol=lf
+/onboarding.json text eol=lf
+/evidence.json text eol=lf
