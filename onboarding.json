@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "kind": "brownfield-onboarding-record",
+  "repository": "pH34r-pH/theorem-library",
+  "baseline_revision": "0d8b81f81d5fd75fecdd8bd125288e55b8b992c8",
+  "areas": [
+    {
+      "feature_id": "proof-candidate",
+      "paths": [
+        "scripts/stage_proof_candidate.py"
+      ]
+    }
+  ],
+  "requirements": {
+    "proof-candidate#PC-FR-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-002": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-003": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-004": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-005": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-006": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-007": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-008": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-009": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-FR-010": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "AGENTS.md"
+        },
+        {
+          "kind": "code",
+          "reference": "scripts/stage_proof_candidate.py"
+        }
+      ]
+    },
+    "proof-candidate#PC-SC-001": {
+      "sources": [
+        {
+          "kind": "documentation",
+          "reference": "build/proof-candidate/tests.md"
+        }
+      ]
+    }
+  },
+  "known_defects": [],
+  "oracle": [
+    {
+      "case": "PC-001",
+      "requirements": [
+        "proof-candidate#PC-FR-001",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_wrong_revision_toolchain_and_dirty_checkout_are_rejected"
+    },
+    {
+      "case": "PC-002",
+      "requirements": [
+        "proof-candidate#PC-FR-002",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_wrong_revision_toolchain_and_dirty_checkout_are_rejected"
+    },
+    {
+      "case": "PC-003",
+      "requirements": [
+        "proof-candidate#PC-FR-003",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_byte_identical_bundle_and_receipt (+1 more)"
+    },
+    {
+      "case": "PC-004",
+      "requirements": [
+        "proof-candidate#PC-FR-004",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "PC-005",
+      "requirements": [
+        "proof-candidate#PC-FR-005",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_wrong_revision_toolchain_and_dirty_checkout_are_rejected"
+    },
+    {
+      "case": "PC-006",
+      "requirements": [
+        "proof-candidate#PC-FR-006",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    },
+    {
+      "case": "PC-007",
+      "requirements": [
+        "proof-candidate#PC-FR-007",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_missing_compiled_module_fails_before_creating_bundle (+2 more)"
+    },
+    {
+      "case": "PC-008",
+      "requirements": [
+        "proof-candidate#PC-FR-008",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_byte_identical_bundle_and_receipt"
+    },
+    {
+      "case": "PC-009",
+      "requirements": [
+        "proof-candidate#PC-FR-009",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "adopted-existing-test",
+      "reference": "scripts/test_proof_candidate.py::test_byte_identical_bundle_and_receipt (+1 more)"
+    },
+    {
+      "case": "PC-010",
+      "requirements": [
+        "proof-candidate#PC-FR-010",
+        "proof-candidate#PC-SC-001"
+      ],
+      "expected_source": "accepted-spec"
+    }
+  ],
+  "acceptance": {
+    "state": "candidate"
+  },
+  "initial_gaps": [],
+  "spec_kit_layout": null
+}

@@ -31,6 +31,18 @@ class DocumentationHygieneTests(unittest.TestCase):
             root = Path(directory)
             self.assertTrue(check_paths(root, ["docs/evidence/cache/result.json"]))
 
+    def test_specification_records_are_source_but_other_build_paths_are_not(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for allowed in ("build/proof-candidate/plan.md", "build/a1/tests.md", "build/a-b-c/tasks.md"):
+                with self.subTest(allowed=allowed):
+                    self.assertEqual([], check_paths(root, [allowed]))
+            for rejected in ("build/proof-candidate/spec.md", "build/proof-candidate/plan.md.bak", "build/Upper/plan.md",
+                             "build/plan.md", "build/a/b/plan.md", "build/a_b/plan.md", "build/a/plan.md/x", "build/a/output.json",
+                             "src/build/a/plan.md", "build/a/tmp/plan.md", "build//plan.md", "build/-a/plan.md"):
+                with self.subTest(rejected=rejected):
+                    self.assertTrue(check_paths(root, [rejected]))
+
     def test_issue_number_only_living_name_is_rejected_and_architecture_is_allowed(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
