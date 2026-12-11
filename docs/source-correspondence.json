@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "researchNotes": {
+    "repository": "pH34r-pH/research-notes",
+    "commit": "862f1dd8ea4eaebbe47a3dd03715934089acecbd",
+    "path": "reference/formal-methods/checkpoints.md",
+    "sha256": "b65140b8a8e5ad041d1cd7054eaaa5eda0d0f95fb4d3f1174eedd1aa8a3f1d27"
+  },
+  "comparisons": {
+    "FRM-000001": {
+      "inputSha256": "b41b0a9aad3f41606d4fdd750c9187bfea9f830ffd731b9e3b1bb7895eaf63c5",
+      "finding": "The derivative formula divides by the norm at a nonzero input. The checkpoint discusses its radial and tangent consequences. It makes no claim about a cutoff branch."
+    },
+    "FRM-000002": {
+      "inputSha256": "2a08d3830167324e74f4b900aec2284fc6aabc7f152fd0c9d148f79e7a79f87f",
+      "finding": "The two coordinate identities have different hypotheses. Unit length kills the radial vector. Orthogonality alone fixes the tangent vector. Identifying this map with a derivative requires calculus."
+    },
+    "FRM-000003": {
+      "inputSha256": "23265f4cf2a223d071df6afea3cc5b5fcfd84c1bb2315159695b0ee73c6dafdc",
+      "finding": "The norm derivative reduces to the inner product with the evaluation vector because its norm is one. The more general result divides by the norm."
+    },
+    "FRM-000004": {
+      "inputSha256": "266a30bd8b4edb922fbbacbc96b5379ce92f6cf5f8e7c2287ac94f5f8df63595",
+      "finding": "The minus sign comes from differentiating reciprocal norm at unit length. A regularized reciprocal has a different derivative."
+    },
+    "FRM-000005": {
+      "inputSha256": "1c4d41aa3601e2690340696121ebe556156ed89891fb71840222408e53845fe2",
+      "finding": "The tangent projector alone gives the derivative at unit radius. The linked anisotropy checkpoint retains inverse-radius scaling away from that sphere."
+    },
+    "FRM-000006": {
+      "inputSha256": "bc9336f593bd2dcfc53e16b4ef9019a446772d835e971983c6bf630bfcbf649a",
+      "finding": "The derivative acts on the nonzero evaluation vector itself. The checkpoint extends this to the radial line by linearity. A producer can change the direction first."
+    },
+    "FRM-000007": {
+      "inputSha256": "bc55480363dc9bed31f3a92273d5c21e36b08a072aee53dfd2f0c144c31c73ed",
+      "finding": "The perturbation is orthogonal to the nonzero evaluation point. Its output carries the inverse radius, so exact preservation needs the further unit-radius condition."
+    },
+    "FRM-000020": {
+      "inputSha256": "8eee8e47a3ca59bcb73b7313ca95109ebaff42cd865855437fcfd3ffb5c6c944",
+      "finding": "Radial multiples map to zero. Orthogonal perturbations have inverse-radius gain, equal to one at unit radius. These formulas describe local geometry and assign no semantic role to either direction."
+    },
+    "FRM-000021": {
+      "inputSha256": "451401ff6a62bc722ef701916bbf092ab7a0b4554e32f5faeb9d9146ea79e69a",
+      "finding": "Radial flatness needs a nonzero input and differentiability at the normalized point. The inverse-square angular rate additionally scales an orthogonal step by inverse radius. Finite optimizer behavior is outside this result."
+    },
+    "FRM-000023": {
+      "inputSha256": "43a4d740b136fea6cf67cdf652dd108bb7b01861cb52e5c6ef0e9a00e4ecdfac",
+      "finding": "The quotient concerns positive rescalings of nonzero states. Indistinguishability of future observations assumes identical deterministic downstream inputs and leaves upstream encoding into direction open."
+    },
+    "FRM-000133": {
+      "inputSha256": "f9e5c782866c497429ca1d03021cf222735ff7d524a6b3a80ad4859038df7ef5",
+      "finding": "The singular-value theorem assumes finite dimension and nonzero input. Its local result cannot identify a recurrent spectrum or measured branch counts. The cutoff and masking examples are synthetic."
+    },
+    "FRM-000149": {
+      "inputSha256": "3796ca713e77688135fde705e9816c3d140557885598ccadb084bca716c232a8",
+      "finding": "Post-normalization at nonzero output removes precisely the directions whose producer image lies on the output radial line. The gradient identity needs the gradient at the normalized point. Neither result specifies a recurrent product."
+    }
+  }
+}

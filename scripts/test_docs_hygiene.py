@@ -4,12 +4,16 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from copy import deepcopy
 
 from docs_hygiene import changed_files, check_paths
+from source_correspondence import (
+    REVIEWS, _check_handoff, _load_checkpoints, _sections, correspondence, load_json,
+)
 from validate_applicability import RECORD, ROOT, validate, validate_indexed_scope
-from validate_public_references import _load_records, validate as validate_public_references
+from validate_public_references import _index_cards, _load_records, validate as validate_public_references
 
 
 class DocumentationHygieneTests(unittest.TestCase):
@@ -102,6 +106,67 @@ class PublicReferenceTests(unittest.TestCase):
         module = "TheoremLibrary.Geometry.Sphere.NormalizationSpectrum"
         self.assertIn(module, modules)
         self.assertEqual(declarations["TheoremLibrary.Geometry.Sphere.scaledTangentMap_rank"], module)
+
+    def test_source_report_exposes_premises_and_separates_qualification(self):
+        report = correspondence(ROOT, self.records, _index_cards(ROOT))
+        self.assertEqual(report["checkpointVerification"], "not-requested")
+        self.assertEqual(report["kernelVerification"], "separate")
+        self.assertEqual(report["ownerApproval"], "separate")
+        self.assertEqual({record["id"] for record in self.records.values()}, set(report["results"]))
+        pilot = report["results"]["FRM-000133"]
+        self.assertEqual(pilot["formalScope"]["premise"], "x ≠ 0")
+        self.assertEqual(pilot["studyHandoff"]["applicability"], "unmeasured")
+        self.assertIn(report["researchNotes"]["commit"], pilot["researchCheckpoint"])
+        self.assertIsNone(report["results"]["FRM-000002"]["researchCheckpoint"])
+
+    def test_rewording_a_premise_or_repointing_a_real_symbol_needs_review(self):
+        path = "docs/applicability/frm-000001.json"
+        for field, key, value in (
+            ("formalScope", "premises", ["The point may be zero."]),
+            ("proof", "declaration", "TheoremLibrary.Geometry.Sphere.fderiv_normalization_apply_radial"),
+            ("studyHandoff", "applicability", "measured"),
+        ):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "correspondence changed"):
+                self.records[path] = deepcopy(self.original[path])
+                self.records[path][field][key] = value
+                correspondence(ROOT, self.records, _index_cards(ROOT))
+        cards = _index_cards(ROOT)
+        cards["FRM-000001"] = cards["FRM-000001"].replace("For nonzero", "For all")
+        with self.assertRaisesRegex(ValueError, "correspondence changed"):
+            correspondence(ROOT, self.original, cards)
+
+    def test_missing_comparison_and_ambiguous_review_are_rejected(self):
+        doc = load_json(ROOT / REVIEWS)
+        doc["comparisons"].pop("FRM-000001")
+        with patch("source_correspondence.load_json", return_value=doc):
+            with self.assertRaisesRegex(ValueError, "missing or extra"):
+                correspondence(ROOT, self.records, _index_cards(ROOT))
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "duplicate.json"
+            path.write_text('{"finding":"one","finding":"two"}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate field"):
+                load_json(path)
+
+    def test_exact_notes_section_must_reach_the_pinned_proof_bytes(self):
+        record = self.records["docs/applicability/frm-000001.json"]
+        proof = record["proofSource"]
+        checkpoint = record["publicReference"]["researchNotes"]
+        path = record["proof"]["sourcePath"]
+        raw = ("## LIB-SPH-002 / FRM-000020 — normalization derivative anisotropy\n"
+               f"[proof](https://github.com/pH34r-pH/theorem-library/blob/{proof['commit']}/{path})\n").encode()
+        sections = _sections(raw)
+        _check_handoff(ROOT, checkpoint, sections, proof)
+        wrong = deepcopy(proof)
+        wrong["sha256"][path] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "proof bytes differ"):
+            _check_handoff(ROOT, checkpoint, sections, wrong)
+        with self.assertRaisesRegex(ValueError, "missing or ambiguous"):
+            _check_handoff(ROOT, checkpoint, _sections(raw.replace(b"/blob/", b"/tree/")), proof)
+        with self.assertRaisesRegex(ValueError, "ambiguous Notes checkpoint"):
+            _sections(raw * 2)
+        with patch("source_correspondence._git_blob", return_value=raw):
+            with self.assertRaisesRegex(ValueError, "checkpoint source digest mismatch"):
+                _load_checkpoints(ROOT, load_json(ROOT / REVIEWS)["researchNotes"])
 
     def test_supporting_declarations_require_scope_and_share_the_source_pin(self):
         record = self.records["docs/applicability/frm-000003.json"]

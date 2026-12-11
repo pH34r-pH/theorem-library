@@ -6,6 +6,36 @@ Each applicability record pins the Lean sources and states the conditions and sc
 
 The `supportingDeclarations` in each record give the scope of related public lemmas within the same result family. The formal check compares the indexed and supporting declarations with Lean's compiled theorem inventory and verifies each defining module.
 
+## Review a statement before promotion
+
+The [source comparisons](docs/source-correspondence.json) explain how each
+statement relates to the theorem hypotheses and its limits. Use the following
+command with full local Git histories to inspect the exact sources.
+
+```sh
+python scripts/validate_public_references.py --report --research-notes ../research-notes
+```
+
+The report identifies aliases, declarations, proof commits and digests,
+formal premises, study applicability and any pinned Research Notes checkpoint.
+It verifies that the proof files linked from each named checkpoint match the
+proof bytes in the corresponding applicability record. Without
+`--research-notes`, it still checks the library inputs and marks the external
+checkpoint check as `not-requested`. The main-branch links below are for
+navigation. The report provides the immutable checkpoint links for review.
+
+When a statement changes, compare the exact declaration, hypotheses,
+plain-language claim and exclusions against the new inputs. Record the
+finding and the reported `inputSha256` together. The digest covers the full
+applicability record, the index entry including its heading with LF line
+endings, and the checkpoint source pin when present. A materially different
+statement needs an identifier review. Retain the earlier comparison in Git.
+
+Recomputing a digest cannot establish correspondence. A reviewer must assess
+the comparison before promotion. The Lean build checks the encoded statement
+separately. Empirical use requires evidence for the implemented operator and
+population, including cutoffs and masking where relevant.
+
 ## Foundations of normalization
 
 ### FRM-000001 — derivative of exact normalization away from zero
@@ -64,7 +94,7 @@ For a nonzero vector, normalization removes infinitesimal motion in the radial d
 
 ### LIB-SPH-003 / FRM-000021 — scale-invariant loss geometry
 
-For differentiable losses composed through normalization, first-order radial sensitivity vanishes. Related results characterize normalized tangent updates and their angular scaling.
+For nonzero `x` and a loss differentiable at the normalized point, composing the loss with exact normalization removes first-order radial sensitivity at `x`. An orthogonal step has inverse-radius angular scaling at step size zero. An inverse-square factor requires an additional inverse-radius scaling of the step.
 
 [Applicability record](docs/applicability/frm-000021.json)
 
@@ -96,7 +126,7 @@ The [applicability record](docs/applicability/frm-000133.json) pins the declarat
 
 ### FRM-000149 — composition and gradient boundaries
 
-These results describe where the radial/tangent properties of normalization survive composition with surrounding maps and give exact gradient identities for differentiable normalized losses.
+For a producer with derivative `J` and nonzero output `y`, exact post-normalization annihilates an input perturbation `v` to first order precisely when `J v` lies in the span of `y`. The gradient identities assume the stated gradient at the normalized point.
 
 Their main purpose is to stop a local theorem about normalization from being applied automatically to an entire learned recurrence.
 
