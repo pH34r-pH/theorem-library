@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -38,12 +39,15 @@ def proof_declarations(record):
 
 
 def _git_blob(root, commit, path):
+    require(_SHA1.fullmatch(commit), "the proof source requires an exact Git commit")
+    options = {"cwd": root, "stderr": subprocess.DEVNULL, "timeout": 30,
+               "env": {**os.environ, "GIT_NO_LAZY_FETCH": "1"}}
+    git = ["git", "--no-replace-objects", "cat-file"]
     try:
-        return subprocess.check_output(
-            ["git", "show", "--no-ext-diff", "--no-textconv", f"{commit}:{path}"],
-            cwd=root, stderr=subprocess.DEVNULL,
-        )
-    except subprocess.CalledProcessError as exc:
+        require(subprocess.check_output([*git, "-t", commit], **options).strip() == b"commit",
+                "the proof source requires a commit object")
+        return subprocess.check_output([*git, "blob", f"{commit}:{path}"], **options)
+    except subprocess.SubprocessError as exc:
         raise ValueError(f"proof-source pin does not resolve {path}") from exc
 
 

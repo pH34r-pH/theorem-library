@@ -9,6 +9,7 @@ on:
       - "Mutate.lean"
       - "reports/**"
       - "docs/applicability/**"
+      - "docs/source-correspondence.json"
       - "DomainScaling/**"
       - "TheoremLibrary.lean"
       - "lakefile.lean"

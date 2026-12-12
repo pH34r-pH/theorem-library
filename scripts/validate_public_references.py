@@ -2,12 +2,14 @@
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-from validate_applicability import ROOT, proof_declarations, require
+from validate_applicability import ROOT, _git_blob, proof_declarations, require
+from source_correspondence import correspondence, load_json
 
 
 RECORDS = "docs/applicability"
@@ -21,7 +23,7 @@ def _read(root, path):
 
 
 def _load_records(root):
-    return {path.relative_to(root).as_posix(): json.loads(path.read_bytes())
+    return {path.relative_to(root).as_posix(): load_json(path)
             for path in sorted((root / RECORDS).glob("*.json"))}
 
 
@@ -76,9 +78,9 @@ def _public_modules(root):
 
 def _index_cards(root):
     index = _read(root, "INDEX.md")
-    cards = re.findall(r"^### ([^\n]+) — [^\n]+\n(.*?)(?=^#{2,3} |\Z)", index, re.M | re.S)
-    require(len({label for label, _ in cards}) == len(cards), "duplicate index heading")
-    return dict(cards)
+    cards = re.findall(r"^(### ([^\n]+) — [^\n]+\n.*?)(?=^#{2,3} |\Z)", index, re.M | re.S)
+    require(len({label for _, label in cards}) == len(cards), "duplicate index heading")
+    return {label: card for card, label in cards}
 
 
 def _check_source(root, declaration, exported):
@@ -147,8 +149,11 @@ def _previous_records(root, base):
     if not base:
         return []
     require(re.fullmatch("[0-9a-f]{40}", base), "validation base must be an exact Git commit")
-    names = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--name-only", base, "--", RECORDS], cwd=root)
-    return [json.loads(subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=root))
+    names = subprocess.check_output(
+        ["git", "--no-replace-objects", "ls-tree", "-r", "-z", "--name-only", base, "--", RECORDS],
+        cwd=root, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, timeout=30,
+    )
+    return [json.loads(_git_blob(root, base, path))
             for path in names.decode().split("\0") if path.endswith(".json")]
 
 
@@ -156,15 +161,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default="")
     parser.add_argument("--lean-output", type=Path)
+    parser.add_argument("--report", action="store_true", help="emit a JSON correspondence report on stdout")
+    parser.add_argument("--research-notes", type=Path, help="check exact checkpoint objects in a local Notes clone")
     args = parser.parse_args()
     try:
-        inventory, modules = validate(ROOT, _load_records(ROOT), _previous_records(ROOT, args.base))
+        records = _load_records(ROOT)
+        inventory, modules = validate(ROOT, records, _previous_records(ROOT, args.base))
+        report = correspondence(ROOT, records, _index_cards(ROOT), args.research_notes)
         if args.lean_output is not None:
             with args.lean_output.open("x", encoding="utf-8") as output:
                 output.write(render_lean(ROOT, inventory, modules))
-    except (KeyError, OSError, TypeError, ValueError, subprocess.CalledProcessError) as exc:
+    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as exc:
         sys.exit(f"Public reference check failed: {exc}")
-    print(f"Public reference records validated for {len(inventory)} distinct Lean declarations.")
+    if args.report:
+        print(json.dumps(report, indent=2, sort_keys=True))
+    else:
+        print(f"Public reference records validated for {len(inventory)} distinct Lean declarations.")
 
 
 if __name__ == "__main__":
