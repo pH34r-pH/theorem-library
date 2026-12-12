@@ -7,6 +7,8 @@
 
 **Machine-checkable mathematics extracted from an empirical research program.**
 
+[**Architecture and first use**](docs/architecture-guide.md) follows one normalization result from a two-dimensional example to its Lean proof, public import and verification checks.
+
 Theorem Library contains reusable Lean results that emerged while studying neural representations and computation. The current public core focuses on normalization and hyperspherical geometry: what normalization preserves, what it removes, the exact structure of its derivative, and which local conclusions survive composition with surrounding computation.
 
 The goal is independent inspectability: the mathematical layer should build and make sense without requiring private experiments or research infrastructure.
