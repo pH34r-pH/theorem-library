@@ -1,5 +1,7 @@
 # Theorem index
 
+[Walk through a result](docs/architecture-guide.md) to see how stable IDs, source records and Lean declarations fit together.
+
 This index is the human-readable entry point to the public Lean library. It describes what each stable result says and links to the source that proves it. Research-specific interpretation lives in the [Research Notes](https://github.com/pH34r-pH/research-notes).
 
 Each applicability record pins the Lean sources and states the conditions and scope of the indexed result. Its study handoff records applicability as unmeasured in the theorem library. Where a relevant public Research Notes checkpoint exists, the record links it. A `null` checkpoint marks a result with no specific public handoff.
