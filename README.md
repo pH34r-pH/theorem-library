@@ -60,6 +60,8 @@ A successful build establishes that the encoded statements follow from their enc
 
 [Research Notes](https://github.com/pH34r-pH/research-notes) explains why each promoted theorem mattered to the experiments and what stronger conclusion it does not justify.
 
+External evidence is kept separate from local declarations. See the [dynamic dictionary lower-bound note](docs/dynamic-dictionary-lower-bound.md) for a proof provenance and experiment-scope example.
+
 Stable `LIB-*` and `FRM-*` identifiers let those references survive source-module reorganization.
 
 ```text
