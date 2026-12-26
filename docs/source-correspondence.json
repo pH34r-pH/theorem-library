@@ -1,5 +1,382 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
+  "sourceEvidence": {
+    "schemaVersion": 1,
+    "observations": [
+      {
+        "subject": {
+          "id": "FRM-000020",
+          "origin": "local",
+          "domain": "real inner-product space",
+          "hypotheses": [
+            "The normalization derivative is evaluated at x ≠ 0.",
+            "Radial directions are multiples of x; tangent directions satisfy ⟨x, v⟩ = 0.",
+            "Tangent preservation without scaling requires ‖x‖ = 1."
+          ],
+          "definitions": [
+            "N(x) = (1 / ‖x‖) • x"
+          ],
+          "source": {
+            "kind": "local-control",
+            "revision": "89066238ea43fdc0006f20c209133b6fd9f07447",
+            "declaration": "TheoremLibrary.Geometry.Sphere.fderiv_normalization_eq_scaled_tangent_projector",
+            "environmentSha256": "dc3995a66dd252b0b7646570b8b069d9d0e906cbedb813499e517aa1d37740d7",
+            "comparisonSha256": "8eee8e47a3ca59bcb73b7313ca95109ebaff42cd865855437fcfd3ffb5c6c944"
+          }
+        },
+        "observedOn": "2026-12-26",
+        "review": {
+          "inputSha256": "a5d283667ca40bc07998dde7f4c1b0f1299549caf5e57a4ccd1d9645a55188d2",
+          "finding": "The existing library inventory covers this declaration and its recorded scope.",
+          "openQuestions": [
+            "Would a particular downstream implementation satisfy the recorded premises?"
+          ]
+        },
+        "checks": [
+          {
+            "origin": "project-ci",
+            "scope": "Pinned Lean build, formal validation and 67-declaration inventory",
+            "status": "passed",
+            "reason": "completed",
+            "evidence": {
+              "revision": "89066238ea43fdc0006f20c209133b6fd9f07447",
+              "run": 51947302717,
+              "job": 160611048788,
+              "workflow": ".github/workflows/lean.yml"
+            },
+            "inputSha256": "a5d283667ca40bc07998dde7f4c1b0f1299549caf5e57a4ccd1d9645a55188d2"
+          }
+        ],
+        "understanding": "unassessed",
+        "supersedes": null
+      },
+      {
+        "subject": {
+          "id": "openai/math:OAI.NumberTheory.Transcendence.schanuel",
+          "origin": "external",
+          "domain": "Complex numbers",
+          "hypotheses": [
+            "Rational linear independence as specified by the challenge"
+          ],
+          "definitions": [
+            "Complex exponential",
+            "Transcendence degree in the challenge context"
+          ],
+          "source": {
+            "kind": "formal-statement",
+            "repository": "openai/math",
+            "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+            "declaration": "OAI.NumberTheory.Transcendence.schanuel",
+            "family": 382,
+            "challenge": "Schanuel",
+            "solutionModule": "OAI.NumberTheory.Transcendence.Schanuel",
+            "lines": [
+              40,
+              41
+            ],
+            "rangeSha256": "e2f2c9d27253077c4fb69c34243bc594953ef02b225e5e2314b80d1264399e5b",
+            "files": {
+              "lean/docs/382.md": "261dd4017a88163863643474f11802241f4a58c1850d114142d40609b10ce56a",
+              "lean/ComparatorChallenges/Schanuel.lean": "8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3",
+              "lean/ComparatorChallenges/Schanuel.json": "6b8320b66ba76516d376b95989e17f55de0d311d1ca0d5fe3fa5bfc8a73db796",
+              "lean/lake-manifest.json": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+              "lean/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+            },
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          }
+        },
+        "observedOn": "2026-12-26",
+        "review": {
+          "inputSha256": "416aaf6c85c79a782d820a47a816c55c2121b88bd22eb56b8cd7fe70a47dd793",
+          "finding": "The selected declaration covers the complex statement. The supplementary whole-build replay has its own outcome.",
+          "openQuestions": [
+            "Which intermediate results in the manuscript have separately checked formal counterparts?"
+          ]
+        },
+        "checks": [
+          {
+            "origin": "independent-checker",
+            "scope": "Comparator export check for Schanuel",
+            "status": "passed",
+            "reason": "completed",
+            "evidence": {
+              "report": "https://math.mit.edu/~drew/schanuel/",
+              "reportSha256": "b828dd8590e0880d2e420ac0ff46aad24390db30f5ed305a79a51c3ec0cf3596",
+              "checker": "Andrew Sutherland (MIT)",
+              "checkerVersion": "lake comparator / Lean v4.36.0",
+              "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+              "inputs": {
+                "logs/challenge-files.sha256": "fe1721eefe039a481f3b92f2414af6f8ca243e59ebcafcaec52cc8cbc6bbe12b",
+                "logs/Schanuel.comparator.json": "165eeecc3e84765e4f5564f34903d35824e37c18fc105fb9909372c98bc4e506",
+                "logs/Schanuel.judge.log": "bc07c0aeae9ba83cc92723697ef4106b1b7e1b583ce7833bf2397fb3ee57e7da"
+              },
+              "statementSha256": "8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3"
+            },
+            "inputSha256": "416aaf6c85c79a782d820a47a816c55c2121b88bd22eb56b8cd7fe70a47dd793"
+          },
+          {
+            "origin": "not-run",
+            "scope": "Local replay of the external statement",
+            "status": "not-run",
+            "reason": "not-requested",
+            "evidence": null,
+            "inputSha256": "416aaf6c85c79a782d820a47a816c55c2121b88bd22eb56b8cd7fe70a47dd793"
+          },
+          {
+            "origin": "independent-checker",
+            "scope": "Supplementary single-process kernel replay of the whole build",
+            "status": "incomplete",
+            "reason": "resource-limit",
+            "evidence": {
+              "report": "https://math.mit.edu/~drew/schanuel/",
+              "reportSha256": "b828dd8590e0880d2e420ac0ff46aad24390db30f5ed305a79a51c3ec0cf3596",
+              "checker": "Andrew Sutherland (MIT)",
+              "checkerVersion": "Lean kernel / whole-build replay",
+              "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+              "inputs": {
+                "logs/challenge-files.sha256": "fe1721eefe039a481f3b92f2414af6f8ca243e59ebcafcaec52cc8cbc6bbe12b",
+                "logs/Schanuel.comparator.json": "165eeecc3e84765e4f5564f34903d35824e37c18fc105fb9909372c98bc4e506",
+                "logs/Schanuel.judge.log": "bc07c0aeae9ba83cc92723697ef4106b1b7e1b583ce7833bf2397fb3ee57e7da"
+              },
+              "statementSha256": "8c13d781e51f1052637a8c7a3eacef8adbdd811e61fa0444917916dd98484be3"
+            },
+            "inputSha256": "416aaf6c85c79a782d820a47a816c55c2121b88bd22eb56b8cd7fe70a47dd793"
+          }
+        ],
+        "understanding": "unassessed",
+        "supersedes": null
+      },
+      {
+        "subject": {
+          "id": "openai/math:OAI.NumberTheory.ABC.abc",
+          "origin": "external",
+          "domain": "Positive integer triples",
+          "hypotheses": [
+            "Coprime inputs",
+            "The additive relation in the statement",
+            "Positive epsilon"
+          ],
+          "definitions": [
+            "Radical and exception predicate in the challenge file"
+          ],
+          "source": {
+            "kind": "formal-statement",
+            "repository": "openai/math",
+            "revision": "d8a83e95f2784780115951f4e26343f0de305676",
+            "declaration": "OAI.NumberTheory.ABC.abc",
+            "family": 383,
+            "challenge": "ClassicalABC",
+            "solutionModule": "OAI.NumberTheory.ABC.Main",
+            "lines": [
+              46,
+              66
+            ],
+            "rangeSha256": "6a1cf1de3bacc3eeda03858e9975af409f982902ddcbf5235552a231d1761295",
+            "files": {
+              "lean/docs/383.md": "feb4ff8d2f2ad486cdbb20bddcd0a7f0c7aaf4aaa79c52d27408e50143504f4a",
+              "lean/ComparatorChallenges/ClassicalABC.lean": "2ce60a2cf1345c89ca95999580db5c51f149a0a5d46548a303efc8de1204b27c",
+              "lean/ComparatorChallenges/ClassicalABC.json": "59bacc5642193a2abde6fefb4cacf29a8765e7b372ea0dd62ec85b7068d342da",
+              "lean/lake-manifest.json": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+              "lean/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+            },
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          }
+        },
+        "observedOn": "2026-12-26",
+        "review": {
+          "inputSha256": "7e59d4ae09abfe548209c551f1076a10b7d5a105d76335fb94a936f99297ac60",
+          "finding": "The integer statement is one target within a larger challenge. Computability does not supply a runtime measurement.",
+          "openQuestions": [
+            "Which additional hypotheses would be needed to compare this target with the separate rational statement?"
+          ]
+        },
+        "checks": [
+          {
+            "origin": "independent-checker",
+            "scope": "Comparator export check for ClassicalABC",
+            "status": "passed",
+            "reason": "completed",
+            "evidence": {
+              "report": "https://math.mit.edu/~drew/abc/",
+              "reportSha256": "a5add0d113b706b2013274b5efe3406b16f27a5d21f97dbbc47c2538a1cd626d",
+              "checker": "Andrew Sutherland (MIT)",
+              "checkerVersion": "lake comparator / Lean v4.36.0",
+              "revision": "d8a83e95f2784780115951f4e26343f0de305676",
+              "inputs": {
+                "logs/challenge-files.sha256": "b98d42aa417876775eb08dfa8e11b97e0d1fe5c32ffa5511bc7f5d8aa72732b3",
+                "logs/ClassicalABC.comparator.json": "1fc9ded3440d9a19fa73a3fa55c9e5cde866a6db9cb6bb568bf88a4f1551ac05",
+                "logs/ClassicalABC.judge.log": "70d04944ad2c53455eb0c74fd1588633899a73096d1b6bbbddf906c5a333bb47"
+              },
+              "statementSha256": "2ce60a2cf1345c89ca95999580db5c51f149a0a5d46548a303efc8de1204b27c"
+            },
+            "inputSha256": "7e59d4ae09abfe548209c551f1076a10b7d5a105d76335fb94a936f99297ac60"
+          },
+          {
+            "origin": "not-run",
+            "scope": "Local replay of the external statement",
+            "status": "not-run",
+            "reason": "not-requested",
+            "evidence": null,
+            "inputSha256": "7e59d4ae09abfe548209c551f1076a10b7d5a105d76335fb94a936f99297ac60"
+          }
+        ],
+        "understanding": "unassessed",
+        "supersedes": null
+      },
+      {
+        "subject": {
+          "id": "openai/math:OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+          "origin": "external",
+          "domain": "Number fields",
+          "hypotheses": [
+            "Zeros in the open critical strip"
+          ],
+          "definitions": [
+            "Dedekind zeta function as used by the challenge"
+          ],
+          "source": {
+            "kind": "formal-statement",
+            "repository": "openai/math",
+            "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+            "declaration": "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+            "family": 384,
+            "challenge": "ExtendedRiemannHypothesis",
+            "solutionModule": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+            "lines": [
+              110,
+              111
+            ],
+            "rangeSha256": "23c44fa3e2d008f9d7c2ec720cfd02e2718b4c70c2d456c51b51574452a2b1e1",
+            "files": {
+              "lean/docs/384.md": "6767a0a01636c6dd8c0a048f5a831a11c3aaea1796c72c71974d01efd052248f",
+              "lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean": "871202bd1c397cdce9d8c8a1621c0d3e3414fc2abf8db4759e1e708ee209ef3d",
+              "lean/ComparatorChallenges/ExtendedRiemannHypothesis.json": "e16a7bcbc6fc6025cd1fcf3c19a6aac1c3867d6f9aa43db39b95ad42db23af0d",
+              "lean/lake-manifest.json": "b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168",
+              "lean/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+            },
+            "toolchain": "leanprover/lean4:v4.34.1",
+            "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          }
+        },
+        "observedOn": "2026-12-26",
+        "review": {
+          "inputSha256": "b588472d61678a889aee8f275ca56ea7ba16d3940337deaf86de58dbf3b67b9d",
+          "finding": "Only the selected declaration is in scope. A location claim about Artin zeros and poles would not exclude poles on that line.",
+          "openQuestions": [
+            "Which additional statements would require independent correspondence checks beyond this selected target?"
+          ]
+        },
+        "checks": [
+          {
+            "origin": "independent-checker",
+            "scope": "Comparator export check for ExtendedRiemannHypothesis",
+            "status": "passed",
+            "reason": "completed",
+            "evidence": {
+              "report": "https://math.mit.edu/~drew/erh/",
+              "reportSha256": "ef299f0d54dcada60360b9573b1f35f95d8fed26b8e2d565a7afdf61844e8bf4",
+              "checker": "Andrew Sutherland (MIT)",
+              "checkerVersion": "lake comparator / Lean v4.36.0",
+              "revision": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+              "inputs": {
+                "logs/challenge-files.sha256": "f49dfdafa0e85ebb12e5445309b163f837980af6df94c550bbbb6784e2f30a79",
+                "logs/ExtendedRiemannHypothesis.comparator.json": "7c2ade888240d966d1e1f4b56b37ad31b6ef1c7e3f55ec81c73a5d5c5f03bb34",
+                "logs/ExtendedRiemannHypothesis.judge.log": "83a2e6a32f626d9c45138be3c00097348f33d6bb3b9386d6657aea1222ce954b"
+              },
+              "statementSha256": "871202bd1c397cdce9d8c8a1621c0d3e3414fc2abf8db4759e1e708ee209ef3d"
+            },
+            "inputSha256": "b588472d61678a889aee8f275ca56ea7ba16d3940337deaf86de58dbf3b67b9d"
+          },
+          {
+            "origin": "not-run",
+            "scope": "Local replay of the external statement",
+            "status": "not-run",
+            "reason": "not-requested",
+            "evidence": null,
+            "inputSha256": "b588472d61678a889aee8f275ca56ea7ba16d3940337deaf86de58dbf3b67b9d"
+          }
+        ],
+        "understanding": "unassessed",
+        "supersedes": null
+      },
+      {
+        "subject": {
+          "id": "alpo.ge:statements_only/AbcInequalityRationals.lean",
+          "origin": "external",
+          "domain": "Rational abc statement",
+          "hypotheses": [
+            "See the exact statement member. Hypothesis matching remains open."
+          ],
+          "definitions": [
+            "Member-local declarations. No correspondence to another formalization is assumed."
+          ],
+          "source": {
+            "kind": "statement-only",
+            "url": "https://alpo.ge/statements_only.tar.gz",
+            "archiveSha256": "8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796",
+            "member": "statements_only/AbcInequalityRationals.lean",
+            "memberSha256": "3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af"
+          }
+        },
+        "observedOn": "2026-12-26",
+        "review": {
+          "inputSha256": "6a557412d2aeb60226437e410d00cc8fa02a2fafe3f57270375f508916ff3cbe",
+          "finding": "The inspected statement bundle supplies a locator and bytes. No checked proof or environment was established.",
+          "openQuestions": [
+            "What proof artifacts, dependency lock and mapping to the integer statement are available for review?"
+          ]
+        },
+        "checks": [
+          {
+            "origin": "not-run",
+            "scope": "Local replay of the external statement",
+            "status": "not-run",
+            "reason": "missing-artifact",
+            "evidence": null,
+            "inputSha256": "6a557412d2aeb60226437e410d00cc8fa02a2fafe3f57270375f508916ff3cbe"
+          }
+        ],
+        "understanding": "unassessed",
+        "supersedes": null
+      }
+    ],
+    "relations": [
+      {
+        "id": "common-export-check",
+        "kind": "shared-machinery",
+        "from": {
+          "id": "openai/math:OAI.NumberTheory.Transcendence.schanuel",
+          "inputSha256": "416aaf6c85c79a782d820a47a816c55c2121b88bd22eb56b8cd7fe70a47dd793"
+        },
+        "to": {
+          "id": "openai/math:OAI.NumberTheory.ABC.abc",
+          "inputSha256": "7e59d4ae09abfe548209c551f1076a10b7d5a105d76335fb94a936f99297ac60"
+        },
+        "justification": "The two challenge sets use the same pinned Mathlib revision and Comparator export process. This says nothing about logical dependence.",
+        "mapping": null,
+        "citation": null,
+        "declarationEvidence": null
+      },
+      {
+        "id": "abc-context",
+        "kind": "analogy",
+        "from": {
+          "id": "openai/math:OAI.NumberTheory.ABC.abc",
+          "inputSha256": "7e59d4ae09abfe548209c551f1076a10b7d5a105d76335fb94a936f99297ac60"
+        },
+        "to": {
+          "id": "alpo.ge:statements_only/AbcInequalityRationals.lean",
+          "inputSha256": "6a557412d2aeb60226437e410d00cc8fa02a2fafe3f57270375f508916ff3cbe"
+        },
+        "justification": "Both sources identify abc statements. Different statement contexts and unresolved hypothesis mappings preclude a proof edge.",
+        "mapping": null,
+        "citation": null,
+        "declarationEvidence": null
+      }
+    ]
+  },
   "researchNotes": {
     "repository": "pH34r-pH/research-notes",
     "commit": "862f1dd8ea4eaebbe47a3dd03715934089acecbd",

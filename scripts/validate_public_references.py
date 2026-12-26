@@ -10,6 +10,7 @@ from pathlib import Path
 
 from validate_applicability import ROOT, _git_blob, proof_declarations, require
 from source_correspondence import correspondence, load_json
+from source_objects import verify_objects
 
 
 RECORDS = "docs/applicability"
@@ -163,15 +164,22 @@ def main():
     parser.add_argument("--lean-output", type=Path)
     parser.add_argument("--report", action="store_true", help="emit a JSON correspondence report on stdout")
     parser.add_argument("--research-notes", type=Path, help="check exact checkpoint objects in a local Notes clone")
+    parser.add_argument("--source-objects", type=Path, help="offline SHA-256 named files for the public evidence pilot")
+    parser.add_argument("--expected-evidence-sha256", help="independently reviewed source pilot digest")
     args = parser.parse_args()
+    if (args.source_objects is None) != (args.expected_evidence_sha256 is None):
+        parser.error("--source-objects and --expected-evidence-sha256 are required together")
     try:
         records = _load_records(ROOT)
         inventory, modules = validate(ROOT, records, _previous_records(ROOT, args.base))
-        report = correspondence(ROOT, records, _index_cards(ROOT), args.research_notes)
+        report = correspondence(ROOT, records, _index_cards(ROOT), args.research_notes, base=args.base)
+        if args.source_objects is not None:
+            verify_objects(report["sourceEvidence"], args.source_objects, args.expected_evidence_sha256)
+            report["sourceEvidence"]["objectVerification"] = "checked"
         if args.lean_output is not None:
             with args.lean_output.open("x", encoding="utf-8") as output:
                 output.write(render_lean(ROOT, inventory, modules))
-    except (KeyError, OSError, TypeError, ValueError, subprocess.SubprocessError) as exc:
+    except (KeyError, OSError, TypeError, ValueError, RecursionError, subprocess.SubprocessError) as exc:
         sys.exit(f"Public reference check failed: {exc}")
     if args.report:
         print(json.dumps(report, indent=2, sort_keys=True))

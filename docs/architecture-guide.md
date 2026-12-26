@@ -62,7 +62,7 @@ Expect `checkpointVerification` to change from `not-requested` to `checked`. The
 
 ### Review a changed formal environment
 
-Version 2 of the [comparison file](source-correspondence.json) keeps the
+Since version 2 the [comparison file](source-correspondence.json) keeps the
 existing statement and source digest for each record. It also binds each
 comparison to the Lean toolchain, Lake configuration and dependency lock.
 The checker normalizes CRLF to LF before hashing those three files. It
@@ -76,6 +76,62 @@ reviewed bindings together and repeat the public reference and formal
 checks. Refreshing just the top-level digest leaves stale comparisons.
 The initial migration retains existing findings. It records no additional
 proof, reviewer decision or empirical measurement.
+
+### Read the source evidence pilot
+
+The version 3 [comparison file](source-correspondence.json) adds source
+observations. The existing report exposes them under `sourceEvidence`.
+Only the original applicability records feed the Lean inventory.
+`FRM-000020` is the control. Its entry cites a
+[project CI run](https://github.com/pH34r-pH/theorem-library/actions/runs/51947302717/job/160611048788)
+at the reviewed revision. Running the report performs no kernel replay.
+
+| Inspected source | Attributed check | Limit |
+| --- | --- | --- |
+| [Family 382](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md) | [Schanuel checks](https://math.mit.edu/~drew/schanuel/) | The Comparator result and the incomplete supplementary whole-build replay have separate entries. |
+| [Family 383](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md) | [abc checks](https://math.mit.edu/~drew/abc/) | The inspected target is the integer statement. No runtime claim follows. |
+| [Family 384](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md) | [ERH checks](https://math.mit.edu/~drew/erh/) | Only the named target and file range enter this pilot. |
+| [Alpöge statement bundle](https://alpo.ge/statements_only.tar.gz) linked from the [release history](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/history.md) | None claimed | One named member was inspected. Proof availability and equivalence remain open. |
+
+Each entry pins the statement context, reported check scope and
+unresolved questions. The external checks belong to Andrew Sutherland
+at MIT. Project checks, attributed checks and unperformed work have
+distinct lists. A cited result or explanation cannot add a declaration,
+approve a proof or qualify a study.
+
+For offline byte verification, obtain the reviewed pilot SHA-256 from
+independent control. In an ordinary local directory, name each approved
+file by its lowercase hex SHA-256. For each external challenge include
+the five source files from its exact Git revision, the cited report HTML
+and the three listed checker inputs. Include the exact statement tarball.
+Hash each full response body without rewriting line endings. The statement
+range digest covers the indicated lines including their stored endings.
+
+```sh
+python scripts/validate_public_references.py --report --base "$review_base" \
+  --source-objects "$objects" --expected-evidence-sha256 "$reviewed_pilot_pin"
+```
+
+On success `objectVerification` is `checked`. Without those two options
+it is `not-requested`. The command does no downloading. A missing or
+altered object, statement inventory mismatch or changed declaration
+blocks the verified report. Checking bytes does not authenticate a
+publisher or reproduce a third-party result.
+
+To update one source, append a new observation whose `supersedes`
+is the last observation digest for that source. Recheck its statement,
+assumptions, definitions, environment and check references. Supply new
+review and check pins and revisit only relations that depend on changed
+subjects. The comparison against `--base` preserves earlier observations.
+
+Analogy and shared machinery carry no implication. Cited specializations
+or paper implications require mappings of hypotheses, definitions and
+domains. Unmapped conditions remain open obligations. A formal dependency
+needs retained declaration-level evidence. A module import alone is
+insufficient. No relation is composed automatically. For a downstream
+package, retain the report digest, source revision and the scoped
+`sourceEvidence` projection as reviewed members. Compiler verification
+covers the package bytes. The applicable proof checks remain separate.
 
 ## Build and use the public import
 
