@@ -72,6 +72,9 @@ jobs:
       - name: Run documentation and script regression tests
         run: |
           python scripts/test_docs_hygiene.py
+          python scripts/test_source_evidence.py
+          python scripts/test_source_objects.py
+          python scripts/test_evidence_relations.py
           python scripts/test_formal_scripts.py
           python scripts/test_proof_candidate.py
       - name: Select changed living Markdown
