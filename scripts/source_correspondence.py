@@ -10,6 +10,8 @@ from validate_applicability import (
 
 REVIEWS = "docs/source-correspondence.json"
 CHECKPOINTS = "reference/formal-methods/checkpoints.md"
+FORMAL_ENVIRONMENT_FILES = ("lean-toolchain", "lake-manifest.json", "lakefile.lean")
+FORMAL_ENVIRONMENT_SCHEMA = 1
 PROOF_LINK = re.compile(
     r"\]\(https://github\.com/pH34r-pH/theorem-library/blob/([0-9a-f]{40})/"
     r"(TheoremLibrary/[A-Za-z0-9_/]+\.lean)(?:#[\w-]+)?\)"
@@ -36,6 +38,30 @@ def input_digest(record, card, notes):
     if record["publicReference"]["researchNotes"] is not None:
         inputs["checkpointSource"] = notes
     return _sha(json.dumps(inputs, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+
+
+def _environment_digest(files):
+    payload = {"schemaVersion": FORMAL_ENVIRONMENT_SCHEMA, "files": files}
+    return _sha(json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+
+
+def formal_environment(root, binding):
+    require(set(binding) == {"schemaVersion", "files", "sha256"}
+            and type(binding["schemaVersion"]) is int
+            and binding["schemaVersion"] == FORMAL_ENVIRONMENT_SCHEMA,
+            "unsupported formal environment binding")
+    files = binding["files"]
+    require(isinstance(files, dict) and set(files) == set(FORMAL_ENVIRONMENT_FILES)
+            and all(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value)
+                    for value in files.values()), "formal environment requires exact file digests")
+    for name, digest in files.items():
+        path = root / name
+        require(path.is_file() and not path.is_symlink(), f"missing ordinary formal environment file {name}")
+        actual = _sha(path.read_bytes().replace(b"\r\n", b"\n"))
+        require(actual == digest, f"formal environment file digest mismatch: {name}")
+    digest = _environment_digest(files)
+    require(binding["sha256"] == digest, "formal environment digest mismatch")
+    return digest
 
 
 def _sections(raw):
@@ -78,14 +104,17 @@ def _check_handoff(root, checkpoint, sections, proof):
                 f"Notes proof bytes differ for {path} in {anchor}")
 
 
-def _comparison(record, card, notes, review):
+def _comparison(record, card, notes, review, environment_sha256):
     identifier = record["id"]
-    require(set(review) == {"inputSha256", "finding"} and isinstance(review["finding"], str)
-            and review["finding"].strip(), f"missing source comparison for {identifier}")
+    require(set(review) == {"inputSha256", "environmentSha256", "finding"}
+            and isinstance(review["finding"], str) and review["finding"].strip(),
+            f"missing source comparison for {identifier}")
     digest = input_digest(record, card, notes)
     require(digest == review["inputSha256"],
             f"{identifier} correspondence changed. Recheck the statement, hypotheses and sources "
             f"before recording inputSha256 {digest}")
+    require(review["environmentSha256"] == environment_sha256,
+            f"{identifier} formal environment binding is stale")
 
 
 def _result(root, path, record, notes, sections, review):
@@ -105,15 +134,17 @@ def _result(root, path, record, notes, sections, review):
         "proofSource": proof, "declarations": proof_declarations(record),
         "formalScope": record["formalScope"], "studyHandoff": record["studyHandoff"],
         "researchCheckpoint": checkpoint, "sourceComparison": review,
+        "formalEnvironmentSha256": review["environmentSha256"],
     }
 
 
 def correspondence(root, records, cards, notes_root=None):
     doc = load_json(root / REVIEWS)
-    require(set(doc) == {"schemaVersion", "researchNotes", "comparisons"}
-            and type(doc["schemaVersion"]) is int and doc["schemaVersion"] == 1,
+    require(set(doc) == {"schemaVersion", "researchNotes", "formalEnvironment", "comparisons"}
+            and type(doc["schemaVersion"]) is int and doc["schemaVersion"] == 2,
             "unsupported source correspondence schema")
     notes, comparisons = doc["researchNotes"], doc["comparisons"]
+    environment_sha256 = formal_environment(root, doc["formalEnvironment"])
     require(set(comparisons) == {record["id"] for record in records.values()},
             "missing or extra source correspondence comparisons")
     sections = _load_checkpoints(notes_root, notes)
@@ -121,10 +152,12 @@ def correspondence(root, records, cards, notes_root=None):
     for path, record in records.items():
         identifier = record["id"]
         review = comparisons[identifier]
-        _comparison(record, cards[record["publicReference"]["indexLabel"]], notes, review)
+        _comparison(record, cards[record["publicReference"]["indexLabel"]], notes,
+                    review, environment_sha256)
         results[identifier] = _result(root, path, record, notes, sections, review)
     return {
         "schemaVersion": 1, "scope": "source-correspondence", "researchNotes": notes,
+        "formalEnvironmentSha256": environment_sha256,
         "checkpointVerification": "checked" if sections is not None else "not-requested",
         "kernelVerification": "separate", "ownerApproval": "separate", "results": results,
     }

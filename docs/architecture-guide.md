@@ -60,6 +60,23 @@ python scripts/validate_public_references.py --report --research-notes ../resear
 
 Expect `checkpointVerification` to change from `not-requested` to `checked`. The [checker](../scripts/source_correspondence.py) reads pinned Git objects and compares linked proof bytes. If a pinned object is missing, check the clone path and history depth in both repositories. The Lean build itself has no Research Notes dependency.
 
+### Review a changed formal environment
+
+Version 2 of the [comparison file](source-correspondence.json) keeps the
+existing statement and source digest for each record. It also binds each
+comparison to the Lean toolchain, Lake configuration and dependency lock.
+The checker normalizes CRLF to LF before hashing those three files. It
+checks each file, their combined digest and every comparison's environment
+reference. The version 1 report exposes that digest as
+`formalEnvironmentSha256` at both the report and result levels.
+
+If the environment changes, retain the old revision. Review the affected
+statements and source mappings against the changed inputs. Update the
+reviewed bindings together and repeat the public reference and formal
+checks. Refreshing just the top-level digest leaves stale comparisons.
+The initial migration retains existing findings. It records no additional
+proof, reviewer decision or empirical measurement.
+
 ## Build and use the public import
 
 Use Bash, Git, Python 3, Lake and the Lean version in [lean-toolchain](../lean-toolchain). Initial setup needs network access for the [locked dependencies](../lake-manifest.json) and Mathlib cache. Run from the repository root.
