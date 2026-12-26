@@ -1,3 +1,4 @@
+import hashlib
 import json
 import shutil
 import subprocess
@@ -10,7 +11,8 @@ from copy import deepcopy
 
 from docs_hygiene import changed_files, check_paths
 from source_correspondence import (
-    REVIEWS, _check_handoff, _load_checkpoints, _sections, correspondence, load_json,
+    REVIEWS, _check_handoff, _environment_digest, _load_checkpoints, _sections,
+    correspondence, formal_environment, load_json,
 )
 from validate_applicability import RECORD, ROOT, validate, validate_indexed_scope
 from validate_public_references import _index_cards, _load_records, validate as validate_public_references
@@ -112,12 +114,40 @@ class PublicReferenceTests(unittest.TestCase):
         self.assertEqual(report["checkpointVerification"], "not-requested")
         self.assertEqual(report["kernelVerification"], "separate")
         self.assertEqual(report["ownerApproval"], "separate")
+        self.assertEqual(report["formalEnvironmentSha256"],
+                         report["results"]["FRM-000020"]["formalEnvironmentSha256"])
         self.assertEqual({record["id"] for record in self.records.values()}, set(report["results"]))
         pilot = report["results"]["FRM-000133"]
         self.assertEqual(pilot["formalScope"]["premise"], "x ≠ 0")
         self.assertEqual(pilot["studyHandoff"]["applicability"], "unmeasured")
         self.assertIn(report["researchNotes"]["commit"], pilot["researchCheckpoint"])
         self.assertIsNone(report["results"]["FRM-000002"]["researchCheckpoint"])
+
+    def test_environment_binding_checks_each_pinned_file_after_top_level_refresh(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            files = {}
+            for name, content in (("lean-toolchain", b"leanprover/lean4:test\n"),
+                                  ("lake-manifest.json", b"{\"packages\":[]}\n"),
+                                  ("lakefile.lean", b"import Lake\n")):
+                (root / name).write_bytes(content.replace(b"\n", b"\r\n") if name == "lakefile.lean" else content)
+                files[name] = hashlib.sha256(content).hexdigest()
+            binding = {"schemaVersion": 1, "files": files, "sha256": _environment_digest(files)}
+            self.assertEqual(formal_environment(root, binding), binding["sha256"])
+
+            changed = b"import Lake\npackage changed\n"
+            (root / "lakefile.lean").write_bytes(changed)
+            refreshed = {**files, "lakefile.lean": hashlib.sha256(changed).hexdigest()}
+            binding["sha256"] = _environment_digest(refreshed)
+            with self.assertRaisesRegex(ValueError, "formal environment file digest mismatch: lakefile.lean"):
+                formal_environment(root, binding)
+
+    def test_each_comparison_must_reference_the_validated_environment(self):
+        doc = load_json(ROOT / REVIEWS)
+        doc["comparisons"]["FRM-000020"]["environmentSha256"] = "0" * 64
+        with patch("source_correspondence.load_json", return_value=doc):
+            with self.assertRaisesRegex(ValueError, "FRM-000020 formal environment binding is stale"):
+                correspondence(ROOT, self.records, _index_cards(ROOT))
 
     def test_rewording_a_premise_or_repointing_a_real_symbol_needs_review(self):
         path = "docs/applicability/frm-000001.json"
