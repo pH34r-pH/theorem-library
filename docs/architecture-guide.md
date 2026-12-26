@@ -122,7 +122,13 @@ To update one source, append a new observation whose `supersedes`
 is the last observation digest for that source. Recheck its statement,
 assumptions, definitions, environment and check references. Supply new
 review and check pins and revisit only relations that depend on changed
-subjects. The comparison against `--base` preserves earlier observations.
+subjects. Append an updated relation with the same ID, kind and endpoints.
+Set its `supersedes` to the previous `relationSha256` and update its subject
+pins. A new kind needs its own ID. The report shows current entries and
+prior digests. The comparison against `--base` preserves both histories.
+Without a base, validation checks the two latest committed versions of
+the file on the first-parent path when available. Use the exact trusted
+base for integration checks.
 
 Analogy and shared machinery carry no implication. Cited specializations
 or paper implications require mappings of hypotheses, definitions and

@@ -2,12 +2,14 @@
 
 import hashlib
 import json
+import os
 import re
+import subprocess
 
 from validate_applicability import (
     RECORD, _git_blob, proof_declarations, require, validate, validate_indexed_scope,
 )
-from source_evidence import validate_pilot
+from source_evidence import preserve_history, validate_pilot
 
 REVIEWS = "docs/source-correspondence.json"
 CHECKPOINTS = "reference/formal-methods/checkpoints.md"
@@ -139,6 +141,23 @@ def _result(root, path, record, notes, sections, review):
     }
 
 
+def _compare_history(root, pilot, base):
+    # CI supplies an exact base. Locally check the working copy as well
+    # as the latest committed change against the preceding file revision.
+    if base:
+        revisions = [base]
+    else:
+        revisions = subprocess.check_output(
+            ["git", "--no-replace-objects", "log", "-2", "--first-parent", "--format=%H", "--", REVIEWS],
+            cwd=root, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, timeout=30,
+        ).decode("ascii").splitlines()
+        require(revisions, "missing source correspondence history")
+    for revision in revisions:
+        prior = json.loads(_git_blob(root, revision, REVIEWS), object_pairs_hook=_unique)
+        if "sourceEvidence" in prior:
+            preserve_history(pilot, prior["sourceEvidence"])
+
+
 def correspondence(root, records, cards, notes_root=None, *, base=""):
     doc = load_json(root / REVIEWS)
     require(set(doc) == {"schemaVersion", "researchNotes", "formalEnvironment", "comparisons", "sourceEvidence"}
@@ -156,8 +175,8 @@ def correspondence(root, records, cards, notes_root=None, *, base=""):
         _comparison(record, cards[record["publicReference"]["indexLabel"]], notes,
                     review, environment_sha256)
         results[identifier] = _result(root, path, record, notes, sections, review)
-    previous = json.loads(_git_blob(root, base, REVIEWS), object_pairs_hook=_unique) if base else {}
-    pilot = validate_pilot(root, doc["sourceEvidence"], results, previous.get("sourceEvidence"))
+    _compare_history(root, doc["sourceEvidence"], base)
+    pilot = validate_pilot(root, doc["sourceEvidence"], results)
     return {
         "schemaVersion": 1, "scope": "source-correspondence", "researchNotes": notes,
         "sourceEvidence": pilot,

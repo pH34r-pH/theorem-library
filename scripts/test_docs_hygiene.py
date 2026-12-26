@@ -123,6 +123,13 @@ class PublicReferenceTests(unittest.TestCase):
         self.assertIn(report["researchNotes"]["commit"], pilot["researchCheckpoint"])
         self.assertIsNone(report["results"]["FRM-000002"]["researchCheckpoint"])
 
+    def test_default_correspondence_checks_the_committed_history(self):
+        doc = load_json(ROOT / REVIEWS)
+        doc["sourceEvidence"]["observations"][0]["review"]["finding"] = "Replacement finding"
+        with patch("source_correspondence.load_json", return_value=doc):
+            with self.assertRaisesRegex(ValueError, "preserve previous source observations"):
+                correspondence(ROOT, self.records, _index_cards(ROOT))
+
     def test_environment_binding_checks_each_pinned_file_after_top_level_refresh(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

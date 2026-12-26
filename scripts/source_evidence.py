@@ -212,32 +212,69 @@ def _record_outcomes(row, outcomes):
         require(outcomes.setdefault(key, result) == result, "conflicting outcomes for the same check")
 
 
+def preserve_history(pilot, previous):
+    for field in ("observations", "relations"):
+        prefix = previous[field]
+        require(isinstance(prefix, list) and isinstance(pilot[field], list)
+                and pilot[field][:len(prefix)] == prefix, f"preserve previous source {field} before superseding")
+
+
+def _relation_history(rows, archived, subjects):
+    require(isinstance(rows, list) and rows, "missing scoped source relationship")
+    latest, history = {}, {}
+    for row in rows:
+        identifier = row["id"]
+        prior = history.setdefault(identifier, [])
+        relation = dict(row)
+        require(relation.pop("supersedes", None) == (prior[-1] if prior else None),
+                "incorrect relation supersession reference")
+        if prior:
+            old = latest[identifier]
+            require(old["kind"] == relation["kind"] and all(
+                old[side]["id"] == relation[side]["id"] for side in ("from", "to")
+            ), "new relation type or endpoints require their own identity")
+        endpoints = {}
+        for side in ("from", "to"):
+            ref = relation[side]
+            key = ref["id"], ref["inputSha256"]
+            require(key in archived, "unknown or stale input pin in relation history")
+            endpoints[ref["id"]] = archived[key]
+        validate_relations([relation], endpoints)
+        prior.append(fingerprint(row))
+        latest[identifier] = relation
+    summaries = validate_relations(list(latest.values()), subjects)
+    for item in summaries:
+        pins = history[item["id"]]
+        item.update(relationSha256=pins[-1], priorRelationSha256=pins[:-1])
+    return summaries
+
+
 def _validate_pilot(root, pilot, results, previous):
     _fields(pilot, "schemaVersion observations relations", "source pilot")
     require(type(pilot["schemaVersion"]) is int and pilot["schemaVersion"] == 1, "unsupported evidence schema")
     rows = pilot["observations"]
     if previous is not None:
-        prefix = previous["observations"]
-        require(rows[:len(prefix)] == prefix, "preserve previous source observations before superseding")
+        preserve_history(pilot, previous)
     latest, history = _history(rows)
-    subjects, report, outcomes = {}, {}, {}
+    subjects, report, outcomes, archived = {}, {}, {}, {}
     for row in rows:
         subject = row["subject"]
         identifier = subject["id"]
         active = latest[identifier] is row
         pin = _observation(root, row, results.get(identifier) if active else None)
         _record_outcomes(row, outcomes)
+        scoped = {key: subject[key] for key in ("origin", "domain", "hypotheses", "definitions")}
+        scoped["inputSha256"] = pin
+        archived[identifier, pin] = scoped
         if active:
-            subjects[identifier] = {key: subject[key] for key in ("origin", "domain", "hypotheses", "definitions")}
-            subjects[identifier]["inputSha256"] = pin
+            subjects[identifier] = scoped
             report[identifier] = _report_entry(row, pin, history[identifier])
     kinds = [item["subject"]["source"] for item in latest.values()]
     families = {item["family"] for item in kinds if item["kind"] == "formal-statement"}
     require(len(kinds) == 5 and families == {382, 383, 384} and "FRM-000020" in results
             and "FRM-000020" in report and any(item["kind"] == "statement-only" for item in kinds),
             "expected one local control, three external families and one statement-only source")
-    relations = validate_relations(pilot["relations"], subjects)
-    require(relations, "missing scoped source relationship")
+    relations = _relation_history(pilot["relations"], archived, subjects)
     return {"schemaVersion": 1, "scope": "source-inspection", "sourceDocumentSha256": fingerprint(pilot),
             "objectVerification": "not-requested", "proofQualification": "outside-this-check",
             "kernelReplay": "not-run", "empiricalApplicability": "unmeasured",

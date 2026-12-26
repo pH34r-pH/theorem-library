@@ -149,6 +149,42 @@ class SourceEvidenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.check()
 
+    def test_previous_relations_cannot_be_edited_in_place_or_silently_replaced(self):
+        previous = deepcopy(self.pilot)
+        self.pilot["relations"][0]["id"] = "different-name"
+        with self.assertRaisesRegex(ValueError, "preserve previous source relations"):
+            self.check(previous)
+        self.pilot = deepcopy(previous)
+        prior = self.pilot["relations"][0]
+        successor = {**prior, "justification": "New inspection.", "supersedes": fingerprint(prior)}
+        self.pilot["relations"].append(successor)
+        relation, = self.check(previous)["relations"]
+        self.assertEqual(relation["priorRelationSha256"], [fingerprint(prior)])
+        self.assertEqual(relation["relationSha256"], fingerprint(successor))
+        successor["supersedes"] = "c" * 64
+        with self.assertRaisesRegex(ValueError, "relation supersession"):
+            self.check(previous)
+
+    def test_only_affected_relations_need_refreshed_pins(self):
+        previous = deepcopy(self.pilot)
+        original = self.pilot["observations"][1]
+        new = deepcopy(original)
+        new["supersedes"] = fingerprint(original)
+        new["subject"]["definitions"] = ["updated definition"]
+        new_pin = fingerprint(new["subject"])
+        for entry in [new["review"], *new["checks"]]:
+            entry["inputSha256"] = new_pin
+        self.pilot["observations"].append(new)
+        with self.assertRaisesRegex(ValueError, "stale input pin"):
+            self.check(previous)
+        old = self.pilot["relations"][0]
+        self.pilot["relations"].append({**old, "supersedes": fingerprint(old),
+                                         "to": {**old["to"], "inputSha256": new_pin}})
+        updated = self.check(previous)
+        self.assertEqual(updated["relations"][0]["to"]["inputSha256"], new_pin)
+        other = updated["observations"][self.pilot["observations"][2]["subject"]["id"]]
+        self.assertEqual(other["priorObservationSha256"], [])
+
     def test_appended_history_and_prefix(self):
         previous = deepcopy(self.pilot)
         original = self.pilot["observations"][2]
