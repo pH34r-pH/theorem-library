@@ -9,3 +9,8 @@ through the repository history and any existing notices.
 
 Third-party materials retain their respective rights and terms. This notice
 does not relicense them, claim their authorship, or imply their endorsement.
+
+Chord.lean contains modified arguments from OpenAI, ten-proofs
+(MetricCodes.lean), and Google DeepMind, superhuman (LEAP,
+PBAdvanced028_solution.lean), distributed under Apache-2.0.
+See docs/proof-sources.md for exact revisions and changes.
