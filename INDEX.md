@@ -138,6 +138,26 @@ Their main purpose is to stop a local theorem about normalization from being app
 
 **Research explanation:** [Formal checkpoint](https://github.com/pH34r-pH/research-notes/blob/main/reference/formal-methods/checkpoints.md#frm-000149--composition-and-gradient-boundaries)
 
+## Finite geometry
+
+### LIB-SPH-006 — finite radial and directional changes
+
+For nonzero vectors with radii `r, s` and normalized directions `u, v`, squared distance is `(r − s)² + rs ‖u − v‖²`. If both radii are at least `a > 0`, normalization increases distance by at most a factor of `1/a`. For a fixed query, ranking equal-norm candidates by increasing distance agrees with ranking by decreasing inner product, ties included.
+
+[Applicability record](docs/applicability/lib-sph-006.json) · [Lean source](TheoremLibrary/Geometry/Sphere/Chord.lean)
+
+### LIB-SPH-007 — Gram sums, separation and unit centers
+
+The Gram matrix determines the squared norm of every weighted sum. An entrywise error of at most `ε` changes that squared norm by at most `ε (∑ |aᵢ|)²`. For `n` unit observations with sum `S`, total squared chord distance over ordered pairs is `2(n² − ‖S‖²)`. The off-diagonal inner products sum to `‖S‖² − n`. A nonzero sum gives an optimal unit center by normalization. At zero sum all unit centers tie.
+
+[Applicability record](docs/applicability/lib-sph-007.json) · [Lean source](TheoremLibrary/Geometry/Sphere/Resultant.lean)
+
+### LIB-SPH-008 — finite product features
+
+If feature inner products equal products of factor inner products, feature norms multiply. For unit factors, squared chord distance is `2(1 − ∏ᵢ (1 − dᵢ²/2))` in terms of factor distances. For nonzero factors, normalizing each factor before applying the feature map gives the same vector as normalizing its output. The product law is a hypothesis.
+
+[Applicability record](docs/applicability/lib-sph-008.json) · [Lean source](TheoremLibrary/Geometry/Sphere/ProductFeature.lean)
+
 ## Supporting modules
 
 [Projection.lean](TheoremLibrary/Geometry/Sphere/Projection.lean) and [NormDerivative.lean](TheoremLibrary/Geometry/Sphere/NormDerivative.lean) provide supporting identities used by the normalization results.

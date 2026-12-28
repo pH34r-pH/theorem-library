@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "LIB-SPH-007",
+  "proof": {
+    "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+    "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+    "declaration": "TheoremLibrary.Geometry.Sphere.sum_chord_sq"
+  },
+  "publicReference": {
+    "indexLabel": "LIB-SPH-007",
+    "publicImport": true,
+    "researchNotes": null,
+    "relatedDeclarations": [
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.weighted_sum_norm_sq"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.gram_error_bound"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.offDiagonal_inner_sum"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.normalized_sum_minimizes"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.unit_distortion_of_sum_zero"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.simplex_bound"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.gram_mixture_energy"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.gram_mixture_bound"
+      }
+    ],
+    "supportingDeclarations": [
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.orthonormal_sum_norm_sq",
+        "applicability": "For an orthonormal family the weighted squared length is the sum of coefficient squares."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.norm_sum_eq_of_gram_eq",
+        "applicability": "Equal restricted Gram matrices imply equal weighted sum lengths across real spaces."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.resultant_sq",
+        "applicability": "Squared norm of an unweighted finite sum equals the sum of all Gram entries."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.unit_distortion",
+        "applicability": "For unit observations the objective at any center includes its squared norm and its inner product with the sum."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Resultant",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Resultant.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.inner_normalizeState_self",
+        "applicability": "The inner product of a vector with its exact normalization equals its norm, including zero."
+      }
+    ],
+    "aliases": {}
+  },
+  "proofSource": {
+    "commit": "de20be38445624f046f1230e8620b26ca50a5551",
+    "sha256": {
+      "TheoremLibrary/Geometry/Sphere/Resultant.lean": "d5ca544c58d867917897fc7d71d55c38023c22f476d4140fffcda3acbc5297a0"
+    }
+  },
+  "formalScope": {
+    "map": "S = ∑ᵢ xᵢ and Gᵢⱼ = ⟨xᵢ,xⱼ⟩ on a finite index set",
+    "domain": "real inner-product spaces and real coefficients",
+    "premises": [
+      "The Gram expansion allows signed weights. The error hypothesis covers every indexed pair. The mixture length bound requires nonnegative mixture coefficients.",
+      "Dispersion, separation and center results require unit observations. Centers in the minimization and tie statements must be unit vectors.",
+      "The normalized minimizer requires S ≠ 0. Off-diagonal pairs exclude matching indices, including when distinct indices store equal vectors."
+    ],
+    "extent": "Finite sums with multiplicities. Ordered pairs count both orientations. No division by sample size.",
+    "claim": "Weighted squared lengths obey the Gram quadratic form and an entrywise perturbation bound. Unit squared chord total is 2(n² − ‖S‖²). Off-diagonal inner products sum to ‖S‖² − n. Normalizing a nonzero sum minimizes unit-center distortion and every unit center ties at zero sum.",
+    "studyBoundary": "These identities do not identify a distribution, a task response, convergence of clustering, or a learned representation."
+  },
+  "studyHandoff": {
+    "checkpoint": null,
+    "applicability": "unmeasured",
+    "operatorRevision": null,
+    "numericType": null,
+    "epsilonPolicy": null,
+    "maskPolicy": null,
+    "population": null
+  }
+}
