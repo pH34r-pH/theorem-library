@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "LIB-SPH-008",
+  "proof": {
+    "module": "TheoremLibrary.Geometry.Sphere.ProductFeature",
+    "sourcePath": "TheoremLibrary/Geometry/Sphere/ProductFeature.lean",
+    "declaration": "TheoremLibrary.Geometry.Sphere.productFeature_normalize"
+  },
+  "publicReference": {
+    "indexLabel": "LIB-SPH-008",
+    "publicImport": true,
+    "researchNotes": null,
+    "relatedDeclarations": [
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.ProductFeature",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/ProductFeature.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.productFeature_unit_chord_sq"
+      }
+    ],
+    "supportingDeclarations": [
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.ProductFeature",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/ProductFeature.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.productFeature_norm",
+        "applicability": "For any tuple the feature norm is the product of factor norms, allowing zero factors."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.ProductFeature",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/ProductFeature.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.productFeature_chord_sq",
+        "applicability": "For arbitrary factors the squared feature displacement is the sum of squared product norms minus twice the product similarity."
+      }
+    ],
+    "aliases": {}
+  },
+  "proofSource": {
+    "commit": "de20be38445624f046f1230e8620b26ca50a5551",
+    "sha256": {
+      "TheoremLibrary/Geometry/Sphere/ProductFeature.lean": "6b1f9a361f001c8b7c446593b3c5a20da6c02837efa83f119cf8583f0fe1285b"
+    }
+  },
+  "formalScope": {
+    "map": "T maps a finite family of factors to a feature vector with product inner products.",
+    "domain": "finite index type, real inner-product factors and real inner-product output",
+    "premises": [
+      "For every pair of input tuples the output inner product equals the product of the factor inner products.",
+      "Unit chord conversion requires all factors of both tuples to be unit vectors. The normalization identity assumes each input factor is nonzero."
+    ],
+    "extent": "Finite product identities under a supplied Gram law.",
+    "claim": "Norms multiply, unit squared chords follow the product similarity law, and normalization commutes with the feature map on nonzero factors.",
+    "studyBoundary": "No assertion of existence, injectivity, minimum rank or that any learned feature map satisfies the product law."
+  },
+  "studyHandoff": {
+    "checkpoint": null,
+    "applicability": "unmeasured",
+    "operatorRevision": null,
+    "numericType": null,
+    "epsilonPolicy": null,
+    "maskPolicy": null,
+    "population": null
+  }
+}

@@ -13,6 +13,9 @@ The public library currently covers one connected mathematical thread: vector no
 - `TheoremLibrary.Geometry.Sphere.NormalizationSpectrum` — kernel, range, rank, and singular values of the normalization derivative.
 - `TheoremLibrary.Geometry.Sphere.NormalizationComposition` — what radial/tangent conclusions survive composition with surrounding computation.
 - `TheoremLibrary.Geometry.Sphere.NormalizationGradient` — exact gradients and update identities for losses composed with normalization.
+- `TheoremLibrary.Geometry.Sphere.Chord` — finite radial and directional displacements, similarity thresholds and equal-norm rankings.
+- `TheoremLibrary.Geometry.Sphere.Resultant` — finite Gram sums, perturbation bounds, separation and optimal unit centers.
+- `TheoremLibrary.Geometry.Sphere.ProductFeature` — norms, chords and normalization under a finite product Gram law.
 
 See [INDEX.md](INDEX.md) for plain-language theorem descriptions, stable identifiers, and links into the Research Notes.
 

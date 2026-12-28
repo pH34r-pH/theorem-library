@@ -7,3 +7,6 @@ import TheoremLibrary.Geometry.Sphere.RadialMemory
 import TheoremLibrary.Geometry.Sphere.NormalizationSpectrum
 import TheoremLibrary.Geometry.Sphere.NormalizationComposition
 import TheoremLibrary.Geometry.Sphere.NormalizationGradient
+import TheoremLibrary.Geometry.Sphere.Chord
+import TheoremLibrary.Geometry.Sphere.Resultant
+import TheoremLibrary.Geometry.Sphere.ProductFeature

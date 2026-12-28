@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "LIB-SPH-006",
+  "proof": {
+    "module": "TheoremLibrary.Geometry.Sphere.Chord",
+    "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+    "declaration": "TheoremLibrary.Geometry.Sphere.polar_chord_sq"
+  },
+  "publicReference": {
+    "indexLabel": "LIB-SPH-006",
+    "publicImport": true,
+    "researchNotes": null,
+    "relatedDeclarations": [
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.normalizeState_chord_bound"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.chord_le_iff_inner_le"
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.unit_inner_le_iff_chord_sq"
+      }
+    ],
+    "supportingDeclarations": [
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.normalizeState_mem_sphere",
+        "applicability": "Nonzero inputs normalize into the unit metric sphere."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.unit_chord_sq",
+        "applicability": "For unit vectors squared chord is twice one minus the real inner product."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.chord_inner_sum_eq_zero_iff",
+        "applicability": "The difference and sum are orthogonal exactly for equal norms, including antipodes."
+      },
+      {
+        "module": "TheoremLibrary.Geometry.Sphere.Chord",
+        "sourcePath": "TheoremLibrary/Geometry/Sphere/Chord.lean",
+        "declaration": "TheoremLibrary.Geometry.Sphere.inner_eq_radii_mul_normalized",
+        "applicability": "For two nonzero inputs the raw inner product factors into both radii and the inner product of the unit directions."
+      }
+    ],
+    "aliases": {}
+  },
+  "proofSource": {
+    "commit": "de20be38445624f046f1230e8620b26ca50a5551",
+    "sha256": {
+      "TheoremLibrary/Geometry/Sphere/Chord.lean": "94c3f77a560671c9639142008a4eeea964f87ee4ba81a12a086d766d0d3c6c72"
+    }
+  },
+  "formalScope": {
+    "map": "N(x) = (1 / ‖x‖) • x and chord distance ‖u − v‖",
+    "domain": "real inner-product space",
+    "premises": [
+      "The polar decomposition uses two nonzero inputs. The distance bound assumes a common positive lower bound on both norms.",
+      "Threshold conversion uses unit vectors. Ranking needs equal candidate norms, with arbitrary query."
+    ],
+    "extent": "Two finite inputs and exact scores, including equality.",
+    "claim": "Squared displacement is squared radial change plus the product of the radii times squared normalized chord. The lower radius bounds the expansion. Equal-norm distance order reverses inner-product order.",
+    "studyBoundary": "No uniform bound through zero, numerical cutoff, approximate search guarantee or ranking conclusion for unequal norms."
+  },
+  "studyHandoff": {
+    "checkpoint": null,
+    "applicability": "unmeasured",
+    "operatorRevision": null,
+    "numericType": null,
+    "epsilonPolicy": null,
+    "maskPolicy": null,
+    "population": null
+  }
+}

@@ -22,6 +22,7 @@ The current results cover:
 - kernel, range, rank, and singular-value structure;
 - scale-invariant loss and gradient consequences;
 - the positive-scale quotient / radial-memory boundary;
+- finite chord distances, Gram sums, optimal unit centers and product features;
 - composition conditions that preserve or break local radial/tangent conclusions.
 
 The dependency shape is:
@@ -34,6 +35,7 @@ norm derivative
 ```
 
 Use [INDEX.md](INDEX.md) for stable identifiers, plain-language statements, and source links. [PUBLIC_CORE.md](PUBLIC_CORE.md) lists the exported modules.
+The [proof source notes](docs/proof-sources.md) distinguish adapted proofs from independently proved statements.
 
 ## Verify locally
 

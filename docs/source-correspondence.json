@@ -452,6 +452,21 @@
       "inputSha256": "3796ca713e77688135fde705e9816c3d140557885598ccadb084bca716c232a8",
       "environmentSha256": "dc3995a66dd252b0b7646570b8b069d9d0e906cbedb813499e517aa1d37740d7",
       "finding": "Post-normalization at nonzero output removes precisely the directions whose producer image lies on the output radial line. The gradient identity needs the gradient at the normalized point. Neither result specifies a recurrent product."
+    },
+    "LIB-SPH-006": {
+      "inputSha256": "ebab51247b97897c698ea67dc8f74331203cd687db968656e19f9f986e3a6ad1",
+      "environmentSha256": "dc3995a66dd252b0b7646570b8b069d9d0e906cbedb813499e517aa1d37740d7",
+      "finding": "The finite polar equality uses nonzero inputs to recover both vectors. Squaring preserves the distance order because norms are nonnegative. Candidate norm terms cancel only under the stated equality. The threshold conversion uses unit norms."
+    },
+    "LIB-SPH-007": {
+      "inputSha256": "9f38c542ac370a6144845953e8d31f9c25bcddf542932b8e11aedd9328fcf0cf",
+      "environmentSha256": "dc3995a66dd252b0b7646570b8b069d9d0e906cbedb813499e517aa1d37740d7",
+      "finding": "Expanding both sums gives the quadratic form. Entrywise absolute errors accumulate against absolute weight products. Removing the unit diagonal gives the off-diagonal formula and a necessary simplex bound. The unit-center argument separates zero resultant from the nonzero case and makes no uniqueness claim."
+    },
+    "LIB-SPH-008": {
+      "inputSha256": "f46d0091f88d1d3bb3a36cadebb8e06d5dc717d8c459eefdb3538a9e0eacdf66",
+      "environmentSha256": "dc3995a66dd252b0b7646570b8b069d9d0e906cbedb813499e517aa1d37740d7",
+      "finding": "The Gram premise supplies self and cross terms. The unit chord formula uses unit factors on both sides. The normalized images have unit norm and mutual inner product one for nonzero factors. Multilinearity and injectivity are unnecessary."
     }
   }
 }
